@@ -30,6 +30,10 @@ output "service_plan_lookup_per_site_scaling_enabled" {
   description = "Map of per_site_scaling_enabled values across all service_plan_lookup, keyed the same as var.service_plan_lookup except keys with no per_site_scaling_enabled are omitted"
   value       = { for k, v in data.azurerm_service_plan.service_plan_lookup : k => v.per_site_scaling_enabled if v.per_site_scaling_enabled != null }
 }
+output "service_plan_lookup_premium_plan_auto_scale_enabled" {
+  description = "Map of premium_plan_auto_scale_enabled values across all service_plan_lookup, keyed the same as var.service_plan_lookup except keys with no premium_plan_auto_scale_enabled are omitted"
+  value       = { for k, v in data.azurerm_service_plan.service_plan_lookup : k => v.premium_plan_auto_scale_enabled if v.premium_plan_auto_scale_enabled != null }
+}
 output "service_plan_lookup_reserved" {
   description = "Map of reserved values across all service_plan_lookup, keyed the same as var.service_plan_lookup except keys with no reserved are omitted"
   value       = { for k, v in data.azurerm_service_plan.service_plan_lookup : k => v.reserved if v.reserved != null }
